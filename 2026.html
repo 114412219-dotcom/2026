@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 歲末祝福 · 與你共度的每個瞬間</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC、Noto Sans TC 與 Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 深午夜酒紅與暖玫瑰金漸層背景 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #581c2c 0%, #2d1220 38%, #180b14 75%, #0c060a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fdf2f8;
+        }
+
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', 'Playfair Display', serif;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* 柔和粉金環境光暈 */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.30;
+            pointer-events: none;
+            z-index: 0;
+            animation: gentleDrift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentleDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -22px) scale(1.12); }
+        }
+
+        /* 主標題玫瑰金流光 */
+        .title-rosegold {
+            background: linear-gradient(120deg, #fce7f3 0%, #f9a8d4 28%, #fde68a 55%, #fda4af 80%, #fce7f3 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 22px rgba(244, 114, 182, 0.35));
+            animation: shimmerFlow 7s linear infinite;
+        }
+
+        @keyframes shimmerFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* 玻璃擬態玫瑰金邊框卡片 */
+        .glass-rose {
+            background: rgba(34, 13, 24, 0.56);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 207, 232, 0.24);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 241, 242, 0.14);
+        }
+
+        /* 樹頂立體愛心之星呼吸發光 */
+        .heart-star-top {
+            transform-origin: center;
+            animation: heartBeatGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes heartBeatGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(253, 164, 175, 0.8)); }
+            50% { transform: scale(1.14); filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.95)); }
+        }
+
+        /* 聖誕樹燈飾三種模式 */
+        .tree-lamp {
+            transition: fill 0.45s ease, opacity 0.35s ease, filter 0.35s ease;
+        }
+        /* 星光浪漫 */
+        .mode-romantic .tree-lamp:nth-child(odd) {
+            animation: softTwinkle 1.8s ease-in-out infinite alternate;
+        }
+        .mode-romantic .tree-lamp:nth-child(even) {
+            animation: softTwinkle 1.8s ease-in-out 0.9s infinite alternate;
+        }
+        /* 心動閃爍 */
+        .mode-heartbeat .tree-lamp {
+            animation: heartbeatPulse 0.95s ease-in-out infinite;
+        }
+        .mode-heartbeat .tree-lamp:nth-child(3n) { animation-delay: 0.15s; }
+        .mode-heartbeat .tree-lamp:nth-child(3n+1) { animation-delay: 0.3s; }
+        /* 暖金常亮 */
+        .mode-steady .tree-lamp {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes softTwinkle {
+            0% { opacity: 0.32; filter: drop-shadow(0 0 2px currentColor); }
+            100% { opacity: 1; filter: drop-shadow(0 0 12px currentColor); }
+        }
+
+        @keyframes heartbeatPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            25% { opacity: 1; transform: scale(1.18); filter: drop-shadow(0 0 14px currentColor); }
+            40% { opacity: 0.6; transform: scale(1); }
+            60% { opacity: 1; transform: scale(1.12); }
+        }
+
+        /* 粉金等化器 */
+        .eq-bar {
+            width: 5px;
+            height: 6px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #be123c, #fb7185, #fde68a);
+            transition: height 0.15s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqMove 0.62s ease-in-out infinite alternate; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqMove 0.46s ease-in-out 0.1s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqMove 0.72s ease-in-out 0.18s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqMove 0.50s ease-in-out 0.06s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(5) { animation: eqMove 0.65s ease-in-out 0.14s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(6) { animation: eqMove 0.48s ease-in-out 0.22s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(7) { animation: eqMove 0.58s ease-in-out 0.09s infinite alternate; }
+
+        @keyframes eqMove {
+            0% { height: 6px; opacity: 0.55; }
+            100% { height: 28px; opacity: 1; }
+        }
+
+        /* 禮物盒開蓋與懸停動畫 */
+        .gift-card-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gift-card-btn:hover {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 18px 36px rgba(244, 63, 94, 0.25);
+        }
+        .gift-lid {
+            transform-origin: left bottom;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .gift-card-btn.is-opened .gift-lid {
+            transform: translate(-4px, -10px) rotate(-28deg);
+        }
+
+        /* 專屬感謝卡紙質電影感底紋 */
+        .keepsake-card {
+            background: linear-gradient(145deg, rgba(66, 23, 39, 0.92) 0%, rgba(35, 14, 26, 0.96) 60%, rgba(49, 20, 31, 0.94) 100%);
+            border: 1px solid rgba(253, 230, 138, 0.38);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(251, 207, 232, 0.12);
+        }
+
+        /* 按鈕柔和微互動 */
+        .btn-romantic {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-romantic:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+        }
+        .btn-romantic:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* 彈窗動畫 */
+        @keyframes modalFadeUp {
+            0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Toast 提示 */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center px-4 py-8 sm:px-6 md:py-12">
+
+    <!-- 柔和粉金環境光暈 -->
+    <div class="ambient-glow w-80 h-80 bg-rose-700 top-[-60px] left-[-60px]"></div>
+    <div class="ambient-glow w-96 h-96 bg-amber-500 bottom-[-80px] right-[-80px]" style="animation-delay: -5s; opacity: 0.22;"></div>
+    <div class="ambient-glow w-72 h-72 bg-pink-500 top-[35%] left-[60%]" style="animation-delay: -9s; opacity: 0.2;"></div>
+
+    <!-- Canvas：細雪、玫瑰金星塵、半透明愛心與彩紙噴發 -->
+    <canvas id="atmosphereCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 w-full max-w-4xl flex flex-col items-center gap-8 md:gap-10">
+
+        <!-- 1. 頂部標題區 -->
+        <header class="text-center flex flex-col items-center gap-3 mt-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-pink-200/35 text-amber-200 text-xs sm:text-sm tracking-[0.2em] uppercase">
+                <span>♥</span> 2026 Year-End Romance <span>♥</span>
+            </div>
+
+            <h1 class="title-rosegold font-serif-tc text-3xl sm:text-5xl md:text-6xl font-black tracking-wide leading-tight px-2">
+                2026 歲末祝福 · 與你共度的每個瞬間
+            </h1>
+            <p class="font-serif-tc text-lg sm:text-xl text-pink-200/90 tracking-widest mt-1">
+                致我最珍貴的你
+            </p>
+        </header>
+
+        <!-- 2. 幸福感音樂播放器 -->
+        <section class="glass-rose w-full max-w-2xl rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-400 via-pink-500 to-amber-300 flex items-center justify-center text-xl shadow-[0_6px_18px_rgba(244,63,94,0.4)]">
+                        🎹
+                    </div>
+                    <div>
+                        <p class="text-xs text-amber-200/90 tracking-wider font-medium">幸福感雙音色・鋼琴 × 八音盒</p>
+                        <h2 class="text-base sm:text-lg font-bold text-pink-50 leading-tight">冬夜戀曲（C – G – Am – F）</h2>
+                    </div>
+                </div>
+
+                <!-- 粉金等化器 -->
+                <div id="equalizer" class="flex items-end gap-1 h-8 px-1" aria-hidden="true">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <div class="flex items-center gap-3">
+                    <button id="playPauseBtn"
+                        class="btn-romantic flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-[0_6px_20px_rgba(244,114,182,0.4)] cursor-pointer">
+                        <span id="playIcon">▶</span>
+                        <span id="playLabel">播放幸福旋律</span>
+                    </button>
+                    <p id="musicHint" class="text-xs sm:text-sm text-pink-200/80">輕點播放，讓溫柔音符伴隨今夜</p>
+                </div>
+
+                <!-- 音量控制拉桿 -->
+                <label class="flex items-center gap-2.5 text-xs text-pink-100/85 min-w-[150px]">
+                    <span>音量</span>
+                    <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.6"
+                        class="flex-1 accent-pink-400 cursor-pointer" />
+                    <span id="volumeText" class="w-8 text-right tabular-nums">60%</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- 3. 互動式發光聖誕樹 -->
+        <section class="glass-rose w-full max-w-2xl rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-5">
+            <svg id="romanticTree" viewBox="0 0 320 340" class="w-64 sm:w-72 md:w-80 h-auto mode-romantic drop-shadow-[0_16px_32px_rgba(0,0,0,0.5)] select-none">
+                <defs>
+                    <linearGradient id="pineTop" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3f4f44" />
+                        <stop offset="100%" stop-color="#1e2a24" />
+                    </linearGradient>
+                    <linearGradient id="pineMid" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#33443a" />
+                        <stop offset="100%" stop-color="#16211c" />
+                    </linearGradient>
+                    <linearGradient id="roseGarland" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#fde68a" />
+                        <stop offset="50%" stop-color="#f9a8d4" />
+                        <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                    <linearGradient id="heartStarGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef08a" />
+                        <stop offset="55%" stop-color="#fda4af" />
+                        <stop offset="100%" stop-color="#e11d48" />
+                    </linearGradient>
+                    <linearGradient id="trunkRose" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#4c1d2e" />
+                        <stop offset="50%" stop-color="#7c2d3e" />
+                        <stop offset="100%" stop-color="#33111c" />
+                    </linearGradient>
+                </defs>
+
+                <!-- 樹底柔和光暈與雪影 -->
+                <ellipse cx="160" cy="312" rx="115" ry="16" fill="#fbcfe8" opacity="0.16" />
+
+                <!-- 樹幹 -->
+                <rect x="142" y="262" width="36" height="48" rx="6" fill="url(#trunkRose)" />
+
+                <!-- 浪漫深松綠層次 -->
+                <polygon points="160,130 46,274 274,274" fill="url(#pineMid)" />
+                <polygon points="160,86 70,210 250,210" fill="url(#pineTop)" />
+                <polygon points="160,48 98,146 222,146" fill="url(#pineTop)" />
+
+                <!-- 玫瑰金緞帶燈串 -->
+                <path d="M116 126 Q160 154 204 126" fill="none" stroke="url(#roseGarland)" stroke-width="2.2" opacity="0.7" stroke-dasharray="5 4" />
+                <path d="M90 186 Q160 222 230 186" fill="none" stroke="url(#roseGarland)" stroke-width="2.2" opacity="0.7" stroke-dasharray="5 4" />
+                <path d="M68 246 Q160 288 252 246" fill="none" stroke="url(#roseGarland)" stroke-width="2.2" opacity="0.7" stroke-dasharray="5 4" />
+
+                <!-- 樹頂發光立體愛心之星 -->
+                <g class="heart-star-top" transform="translate(160, 42)">
+                    <path d="M0 16 C-24 -2 -26 -24 -11 -26 C-4 -27 0 -20 0 -17 C0 -20 4 -27 11 -26 C26 -24 24 -2 0 16 Z" fill="url(#heartStarGrad)" stroke="#fef9c3" stroke-width="1.5" />
+                    <path d="M-8 -18 Q-12 -14 -9 -8" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+                </g>
+
+                <!-- 玫瑰金與暖粉燈飾 -->
+                <g id="treeLamps">
+                    <circle class="tree-lamp" cx="142" cy="104" r="6" fill="#fda4af" style="color:#fda4af" />
+                    <circle class="tree-lamp" cx="178" cy="112" r="6" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="122" cy="134" r="6.5" fill="#f9a8d4" style="color:#f9a8d4" />
+                    <circle class="tree-lamp" cx="160" cy="142" r="6.5" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="198" cy="134" r="6.5" fill="#fda4af" style="color:#fda4af" />
+
+                    <circle class="tree-lamp" cx="108" cy="186" r="7" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="144" cy="196" r="7" fill="#f472b6" style="color:#f472b6" />
+                    <circle class="tree-lamp" cx="178" cy="194" r="7" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="212" cy="184" r="7" fill="#fda4af" style="color:#fda4af" />
+
+                    <circle class="tree-lamp" cx="84" cy="248" r="7.5" fill="#f9a8d4" style="color:#f9a8d4" />
+                    <circle class="tree-lamp" cx="122" cy="258" r="7.5" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="160" cy="264" r="7.5" fill="#fb7185" style="color:#fb7185" />
+                    <circle class="tree-lamp" cx="198" cy="258" r="7.5" fill="#fde68a" style="color:#fde68a" />
+                    <circle class="tree-lamp" cx="236" cy="246" r="7.5" fill="#f9a8d4" style="color:#f9a8d4" />
+                </g>
+            </svg>
+
+            <button id="switchLampBtn"
+                class="btn-romantic flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-300 via-amber-200 to-rose-300 text-slate-950 font-bold text-sm sm:text-base shadow-[0_6px_22px_rgba(253,230,138,0.3)] cursor-pointer">
+                <span>✨</span>
+                <span id="lampModeLabel">切換燈飾模式：星光浪漫</span>
+            </button>
+        </section>
+
+        <!-- 4. 點擊領取愛心禮物（3 個立體愛心緞帶禮物盒） -->
+        <section class="w-full flex flex-col items-center gap-5">
+            <div class="text-center">
+                <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-amber-200 flex items-center justify-center gap-2">
+                    <span>💝</span> 點擊領取你的專屬愛心禮物
+                </h2>
+                <p class="text-sm text-pink-200/80 mt-1">輕點每一個禮物盒，拆開我為你準備的 2026 歲末心意</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full max-w-2xl">
+                <!-- 禮物盒 1 -->
+                <button data-gift="0" class="gift-card-btn glass-rose rounded-3xl p-6 flex flex-col items-center gap-3 cursor-pointer">
+                    <svg viewBox="0 0 100 100" class="w-24 h-24 overflow-visible">
+                        <!-- 盒身 -->
+                        <rect x="16" y="42" width="68" height="44" rx="6" fill="#9f1239" />
+                        <rect x="44" y="42" width="12" height="44" fill="#fde68a" />
+                        <!-- 盒蓋與愛心緞帶 -->
+                        <g class="gift-lid">
+                            <rect x="12" y="30" width="76" height="16" rx="4" fill="#e11d48" />
+                            <rect x="44" y="30" width="12" height="16" fill="#fef08a" />
+                            <path d="M50 30 C32 10 20 20 34 30 Z" fill="#fef08a" />
+                            <path d="M50 30 C68 10 80 20 66 30 Z" fill="#fef08a" />
+                        </g>
+                    </svg>
+                    <span class="font-serif-tc font-bold text-lg text-amber-200">2026 的回憶</span>
+                    <span class="text-xs text-pink-200/75">點擊開盒領取</span>
+                </button>
+
+                <!-- 禮物盒 2 -->
+                <button data-gift="1" class="gift-card-btn glass-rose rounded-3xl p-6 flex flex-col items-center gap-3 cursor-pointer">
+                    <svg viewBox="0 0 100 100" class="w-24 h-24 overflow-visible">
+                        <rect x="16" y="42" width="68" height="44" rx="6" fill="#831843" />
+                        <rect x="44" y="42" width="12" height="44" fill="#fbcfe8" />
+                        <g class="gift-lid">
+                            <rect x="12" y="30" width="76" height="16" rx="4" fill="#db2777" />
+                            <rect x="44" y="30" width="12" height="16" fill="#fce7f3" />
+                            <path d="M50 30 C32 10 20 20 34 30 Z" fill="#fce7f3" />
+                            <path d="M50 30 C68 10 80 20 66 30 Z" fill="#fce7f3" />
+                        </g>
+                    </svg>
+                    <span class="font-serif-tc font-bold text-lg text-pink-200">溫柔的約定</span>
+                    <span class="text-xs text-pink-200/75">點擊開盒領取</span>
+                </button>
+
+                <!-- 禮物盒 3 -->
+                <button data-gift="2" class="gift-card-btn glass-rose rounded-3xl p-6 flex flex-col items-center gap-3 cursor-pointer">
+                    <svg viewBox="0 0 100 100" class="w-24 h-24 overflow-visible">
+                        <rect x="16" y="42" width="68" height="44" rx="6" fill="#92400e" />
+                        <rect x="44" y="42" width="12" height="44" fill="#fda4af" />
+                        <g class="gift-lid">
+                            <rect x="12" y="30" width="76" height="16" rx="4" fill="#d97706" />
+                            <rect x="44" y="30" width="12" height="16" fill="#fecdd3" />
+                            <path d="M50 30 C32 10 20 20 34 30 Z" fill="#fecdd3" />
+                            <path d="M50 30 C68 10 80 20 66 30 Z" fill="#fecdd3" />
+                        </g>
+                    </svg>
+                    <span class="font-serif-tc font-bold text-lg text-rose-200">給你的驚喜</span>
+                    <span class="text-xs text-pink-200/75">點擊開盒領取</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. 自訂感謝卡片功能 -->
+        <section class="w-full flex flex-col gap-6 pt-2">
+            <div class="text-center">
+                <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-amber-200">
+                    💌 製作專屬 2026 歲末感謝卡
+                </h2>
+                <p class="text-sm text-pink-200/80 mt-1">編輯下方文字，右側卡片會即時同步更新，並可一鍵複製傳送給對方</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- 表單編輯區 -->
+                <div class="glass-rose rounded-3xl p-6 flex flex-col gap-4">
+                    <div>
+                        <label for="inputTo" class="block text-sm font-medium text-amber-200 mb-1.5">收件人暱稱</label>
+                        <input id="inputTo" type="text" value="親愛的寶貝" maxlength="24"
+                            class="w-full px-4 py-2.5 rounded-xl bg-black/35 border border-pink-200/25 text-pink-50 placeholder-pink-200/40 focus:outline-none focus:border-amber-300 transition" />
+                    </div>
+
+                    <div>
+                        <label for="inputFrom" class="block text-sm font-medium text-amber-200 mb-1.5">寄件人署名</label>
+                        <input id="inputFrom" type="text" value="永遠愛你的我" maxlength="24"
+                            class="w-full px-4 py-2.5 rounded-xl bg-black/35 border border-pink-200/25 text-pink-50 placeholder-pink-200/40 focus:outline-none focus:border-amber-300 transition" />
+                    </div>
+
+                    <div class="flex-1 flex flex-col">
+                        <label for="inputMessage" class="block text-sm font-medium text-amber-200 mb-1.5">感謝小語</label>
+                        <textarea id="inputMessage" rows="5" maxlength="220"
+                            class="w-full flex-1 px-4 py-3 rounded-xl bg-black/35 border border-pink-200/25 text-pink-50 placeholder-pink-200/40 focus:outline-none focus:border-amber-300 transition resize-none leading-relaxed">謝謝你在 2026 年的每一天都陪在我身邊，把平凡的日子過成我最喜歡的模樣。無論未來有多少個冬天與春夏，我都想牽著你的手一起走下去。歲末快樂，我愛你！</textarea>
+                    </div>
+
+                    <button id="copyCardBtn"
+                        class="btn-romantic w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-pink-300 to-rose-300 text-slate-950 font-bold shadow-[0_6px_20px_rgba(251,207,232,0.28)] cursor-pointer">
+                        <span>📋</span>
+                        <span>複製卡片文字</span>
+                    </button>
+                </div>
+
+                <!-- 華麗感謝卡即時預覽區 -->
+                <div class="keepsake-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- 裝飾角標 -->
+                    <div class="flex items-center justify-between text-xs tracking-[0.25em] text-amber-200/80 uppercase">
+                        <span>2026 Year-End</span>
+                        <span>♥ Keepsake</span>
+                    </div>
+
+                    <div class="my-6 flex flex-col gap-4">
+                        <h3 class="font-serif-tc text-2xl font-bold text-amber-200">
+                            Dear <span id="previewTo">親愛的寶貝</span>：
+                        </h3>
+                        <p id="previewMessage" class="font-serif-tc text-base sm:text-lg text-pink-50/95 leading-loose whitespace-pre-line">
+                            謝謝你在 2026 年的每一天都陪在我身邊，把平凡的日子過成我最喜歡的模樣。無論未來有多少個冬天與春夏，我都想牽著你的手一起走下去。歲末快樂，我愛你！
+                        </p>
+                    </div>
+
+                    <div class="flex items-end justify-between border-t border-pink-200/20 pt-4">
+                        <span class="text-xs text-pink-200/60">With all my love · 2026.12</span>
+                        <p class="font-serif-tc text-lg font-bold text-rose-200">
+                            — <span id="previewFrom">永遠愛你的我</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="text-center text-xs sm:text-sm text-pink-200/60 pb-4 pt-2">
+            願 2026 歲末的微光，照亮我們攜手前行的每一步 ♥
+        </footer>
+    </main>
+
+    <!-- 禮物祝福彈窗 Modal -->
+    <div id="giftModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="modal-animate keepsake-card w-full max-w-md rounded-3xl p-7 text-center flex flex-col items-center gap-4">
+            <div id="modalEmoji" class="text-5xl animate-bounce">💝</div>
+            <h3 id="modalTitle" class="font-serif-tc text-2xl font-black text-amber-200">2026 的回憶</h3>
+            <p id="modalBody" class="font-serif-tc text-base sm:text-lg text-pink-50 leading-relaxed"></p>
+            <button id="closeModalBtn"
+                class="btn-romantic mt-2 px-7 py-2.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-slate-950 font-bold cursor-pointer">
+                珍藏這份愛 ♥
+            </button>
+        </div>
+    </div>
+
+    <!-- 複製成功 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-amber-200 text-slate-950 font-bold text-sm shadow-2xl opacity-0 pointer-events-none translate-y-4">
+        已複製專屬感謝卡文字！♥
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Web Audio API 鋼琴 × 八音盒雙音色幸福旋律 (C - G - Am - F)
+        // ==========================================
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlaying = false;
+        let stepTimer = null;
+        let barIndex = 0;
+        let activeNodes = [];
+
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playLabel = document.getElementById('playLabel');
+        const musicHint = document.getElementById('musicHint');
+        const equalizer = document.getElementById('equalizer');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeText = document.getElementById('volumeText');
+
+        // 溫馨抒情和弦進行：C - G - Am - F (每小節4拍)
+        const CHORDS = [
+            { name: 'C',  bass: 130.81, notes: [261.63, 329.63, 392.00], melody: [523.25, 659.25, 587.33, 523.25] },
+            { name: 'G',  bass: 196.00, notes: [246.94, 293.66, 392.00], melody: [587.33, 783.99, 659.25, 587.33] },
+            { name: 'Am', bass: 220.00, notes: [261.63, 329.63, 440.00], melody: [659.25, 523.25, 493.88, 440.00] },
+            { name: 'F',  bass: 174.61, notes: [220.00, 261.63, 349.23], melody: [523.25, 440.00, 392.00, 523.25] }
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        // 溫暖電鋼琴音色
+        function playPianoNote(freq, startTime, duration, peak = 0.16) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(peak, startTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.05);
+            activeNodes.push(osc);
+        }
+
+        // 清脆八音盒音色
+        function playMusicBoxNote(freq, startTime, duration, peak = 0.11) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(peak, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.05);
+            activeNodes.push(osc);
+        }
+
+        function scheduleBar() {
+            if (!isPlaying) return;
+            const chord = CHORDS[barIndex % CHORDS.length];
+            const now = audioCtx.currentTime;
+            const beat = 0.65; // 約 92 BPM，溫柔抒情
+
+            // 鋼琴低音與和弦鋪底
+            playPianoNote(chord.bass, now, beat * 3.8, 0.14);
+            chord.notes.forEach((f, idx) => {
+                playPianoNote(f, now + idx * 0.08, beat * 3.4, 0.07);
+            });
+
+            // 八音盒主旋律
+            chord.melody.forEach((f, idx) => {
+                playMusicBoxNote(f, now + idx * beat, beat * 1.6, 0.12);
+            });
+
+            musicHint.textContent = `正在播放溫柔旋律（和弦：${chord.name}）`;
+            barIndex++;
+            stepTimer = setTimeout(scheduleBar, beat * 4 * 1000);
+        }
+
+        function startMusic() {
+            initAudio();
+            isPlaying = true;
+            playIcon.textContent = '⏸';
+            playLabel.textContent = '暫停旋律';
+            equalizer.classList.add('eq-playing');
+            scheduleBar();
+        }
+
+        function pauseMusic() {
+            isPlaying = false;
+            clearTimeout(stepTimer);
+            activeNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+            activeNodes = [];
+            playIcon.textContent = '▶';
+            playLabel.textContent = '播放幸福旋律';
+            musicHint.textContent = '已暫停・隨時可以繼續聆聽';
+            equalizer.classList.remove('eq-playing');
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) pauseMusic();
+            else startMusic();
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            volumeText.textContent = `${Math.round(val * 100)}%`;
+            if (masterGain) masterGain.gain.value = val;
+        });
+
+        // ==========================================
+        // 2. 互動式發光聖誕樹燈飾模式切換
+        // ==========================================
+        const romanticTree = document.getElementById('romanticTree');
+        const switchLampBtn = document.getElementById('switchLampBtn');
+        const lampModeLabel = document.getElementById('lampModeLabel');
+        const treeLamps = document.querySelectorAll('.tree-lamp');
+
+        const lampModes = [
+            { cls: 'mode-romantic', label: '切換燈飾模式：星光浪漫', palette: ['#fda4af', '#fde68a', '#f9a8d4', '#fb7185'] },
+            { cls: 'mode-heartbeat', label: '切換燈飾模式：心動閃爍', palette: ['#fb7185', '#f472b6', '#fecdd3', '#fde68a'] },
+            { cls: 'mode-steady', label: '切換燈飾模式：暖金常亮', palette: ['#fef08a', '#fde68a', '#fcd34d', '#fbcfe8'] }
+        ];
+        let lampModeIdx = 0;
+
+        switchLampBtn.addEventListener('click', () => {
+            romanticTree.classList.remove(lampModes[lampModeIdx].cls);
+            lampModeIdx = (lampModeIdx + 1) % lampModes.length;
+            const m = lampModes[lampModeIdx];
+            romanticTree.classList.add(m.cls);
+            lampModeLabel.textContent = m.label;
+
+            treeLamps.forEach((el, i) => {
+                const c = m.palette[i % m.palette.length];
+                el.setAttribute('fill', c);
+                el.style.color = c;
+            });
+        });
+
+        // ==========================================
+        // 3. 3 個立體愛心禮物盒互動與彈窗
+        // ==========================================
+        const giftData = [
+            {
+                emoji: '📸✨',
+                title: '2026 的回憶',
+                body: () => `${inputTo.value || '親愛的寶貝'}，謝謝你讓我的 2026 年充滿了笑聲、擁抱與無數值得反覆回味的小事。每個和你一起走過的日子，都是我最珍貴的收藏。`
+            },
+            {
+                emoji: '💍💗',
+                title: '溫柔的約定',
+                body: () => `未來無論晴天或雨天，我都會像今年一樣站在你身旁，聽你分享喜悅、接住你的疲憊，把所有的耐心與偏愛都留給 ${inputTo.value || '你'}。`
+            },
+            {
+                emoji: '🎁🌹',
+                title: '給你的驚喜',
+                body: () => `這張「無限次專屬擁抱與約會兌換券」已經悄悄放進你的心裡啦！隨時想牽手散步、吃好吃的或去旅行，我永遠都在。`
+            }
+        ];
+
+        const giftModal = document.getElementById('giftModal');
+        const modalEmoji = document.getElementById('modalEmoji');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        document.querySelectorAll('[data-gift]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-gift'), 10);
+                btn.classList.add('is-opened');
+
+                // 在禮物盒位置噴發愛心與金粉彩紙
+                const rect = btn.getBoundingClientRect();
+                launchHeartConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
+
+                const item = giftData[idx];
+                modalEmoji.textContent = item.emoji;
+                modalTitle.textContent = item.title;
+                modalBody.textContent = item.body();
+
+                setTimeout(() => {
+                    giftModal.classList.remove('hidden');
+                    giftModal.classList.add('flex');
+                }, 260);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            giftModal.classList.add('hidden');
+            giftModal.classList.remove('flex');
+        });
+        giftModal.addEventListener('click', (e) => {
+            if (e.target === giftModal) {
+                giftModal.classList.add('hidden');
+                giftModal.classList.remove('flex');
+            }
+        });
+
+        // ==========================================
+        // 4. 自訂感謝卡片即時預覽與複製文字
+        // ==========================================
+        const inputTo = document.getElementById('inputTo');
+        const inputFrom = document.getElementById('inputFrom');
+        const inputMessage = document.getElementById('inputMessage');
+        const previewTo = document.getElementById('previewTo');
+        const previewFrom = document.getElementById('previewFrom');
+        const previewMessage = document.getElementById('previewMessage');
+        const copyCardBtn = document.getElementById('copyCardBtn');
+        const toast = document.getElementById('toast');
+
+        function syncCardPreview() {
+            previewTo.textContent = inputTo.value.trim() || '親愛的寶貝';
+            previewFrom.textContent = inputFrom.value.trim() || '永遠愛你的我';
+            previewMessage.textContent = inputMessage.value.trim() || '2026 歲末快樂，謝謝你一直在我身邊。';
+        }
+
+        inputTo.addEventListener('input', syncCardPreview);
+        inputFrom.addEventListener('input', syncCardPreview);
+        inputMessage.addEventListener('input', syncCardPreview);
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+
+        copyCardBtn.addEventListener('click', () => {
+            const text = `【2026 歲末祝福 · 與你共度的每個瞬間】\nDear ${previewTo.textContent}：\n\n${previewMessage.textContent}\n\n— ${previewFrom.textContent} ♥`;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製專屬感謝卡文字！♥');
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(temp);
+        });
+
+        // ==========================================
+        // 5. Canvas 細雪、玫瑰金星塵、半透明愛心與彩紙噴發
+        // ==========================================
+        const canvas = document.getElementById('atmosphereCanvas');
+        const ctx = canvas.getContext('2d');
+        let ambientParticles = [];
+        let burstParticles = [];
+        const BURST_COLORS = ['#fda4af', '#f9a8d4', '#fde68a', '#fb7185', '#fef08a', '#ffffff'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initAmbient();
+        }
+
+        function initAmbient() {
+            ambientParticles = [];
+            const total = Math.min(85, Math.floor((canvas.width * canvas.height) / 14500));
+            for (let i = 0; i < total; i++) {
+                const rand = Math.random();
+                const type = rand < 0.55 ? 'snow' : rand < 0.85 ? 'gold' : 'heart';
+                ambientParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: type === 'heart' ? 5 + Math.random() * 6 : 1.4 + Math.random() * 2.8,
+                    vy: 0.45 + Math.random() * 1.0,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    alpha: type === 'heart' ? 0.16 + Math.random() * 0.25 : 0.35 + Math.random() * 0.5,
+                    type
+                });
+            }
+        }
+
+        function drawMiniHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(x, y);
+            ctx.scale(size / 14, size / 14);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, 6);
+            ctx.bezierCurveTo(-10, -2, -12, -12, -4, -12);
+            ctx.bezierCurveTo(-1, -12, 0, -9, 0, -7);
+            ctx.bezierCurveTo(0, -9, 1, -12, 4, -12);
+            ctx.bezierCurveTo(12, -12, 10, -2, 0, 6);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function launchHeartConfetti(originX, originY, count = 65) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.5 + Math.random() * 6.5;
+                burstParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.2,
+                    size: 5 + Math.random() * 7,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 10,
+                    color: BURST_COLORS[Math.floor(Math.random() * BURST_COLORS.length)],
+                    isHeart: Math.random() < 0.48,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 背景細雪、玫瑰金星塵與愛心
+            for (const p of ambientParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y > canvas.height + 16) {
+                    p.y = -16;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x > canvas.width + 16) p.x = -16;
+                if (p.x < -16) p.x = canvas.width + 16;
+
+                if (p.type === 'heart') {
+                    drawMiniHeart(p.x, p.y, p.size, '#f9a8d4', p.alpha);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.type === 'gold' ? '#fde68a' : '#fff1f2';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // 禮物噴發愛心與金粉彩紙
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const b = burstParticles[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.14;
+                b.rot += b.vrot;
+                b.alpha -= 0.01;
+                if (b.alpha <= 0 || b.y > canvas.height + 30) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+                if (b.isHeart) {
+                    drawMiniHeart(b.x, b.y, b.size * 1.3, b.color, b.alpha);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = b.alpha;
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate((b.rot * Math.PI) / 180);
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.65);
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
